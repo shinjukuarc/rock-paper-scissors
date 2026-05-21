@@ -50,3 +50,14 @@ img:active {
     font-size: 44px;
     color: #1a1a1a;
 }
+.replay {
+    background-color: #81ff8a;
+    width: 12vh;
+    height: 4vh;
+    border: none;
+    font-size: 2.4vh;
+    font-weight:900;
+    border-radius: 6px;
+    margin-top: 8px;
+    color: rgb(96, 99, 101);
+}

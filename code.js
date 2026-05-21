@@ -26,20 +26,34 @@ let humanScore =0,
     robotScore =0,
     roundNum =0,
     humanChoice,
-    compChoice;
+    compChoice,
+    gameOver=false;
+
+let replayFunc=()=>{
+  if (humanScore===5 || robotScore===5) {
+  gameOver=true
+  let replay=document.createElement('button')
+  replay.classList.add('replay')
+  replay.textContent='replay'
+  subContainer.appendChild(replay)
+  replay.addEventListener('click', ()=>{
+    gameOver=false
+    humanScore=0
+    robotScore=0
+    roundNum=0
+    gameResult.textContent=''
+    roundResult.textContent=''
+    subContainer.removeChild(replay)
+    scores.textContent='0 : 0'
+  })
+  }
+}
 
 let result=()=> {
   if (humanScore===5) {
    gameResult.textContent=`Game Over → u won after playing with the computer for ${roundNum} rounds, congrats`
   } else if (robotScore===5) {
    gameResult.textContent=`Game Over → u lost after playing with the computer for ${roundNum} rounds`
-  } else {
-    gameResult.textContent=''
-  }
-  if (humanScore===5 || robotScore===5) {
-    humanScore=0
-    robotScore =0
-    roundNum =0
   }
 }
 
@@ -56,24 +70,35 @@ let playRound=()=>{
        humanScore++
     }
     } 
-    scores.textContent=`${humanScore} : ${robotScore}`
 }
 
 rock.addEventListener('click', ()=> {
-  humanChoice= 'rock'
-  compChoice=getComputerChoice()
-  playRound()
-  result()
+  if (!gameOver) {
+    humanChoice= 'rock'
+    compChoice=getComputerChoice()
+    playRound()
+    result()
+    replayFunc()
+    scores.textContent=`${humanScore} : ${robotScore}`
+  }
 })
 paper.addEventListener('click', ()=> {
-  humanChoice= 'paper'
-  compChoice=getComputerChoice()
-  playRound()
-  result()
+  if (!gameOver) {
+    humanChoice= 'paper'
+    compChoice=getComputerChoice()
+    playRound()
+    result()
+    replayFunc()
+    scores.textContent=`${humanScore} : ${robotScore}`
+  }
 })
 scissor.addEventListener('click', ()=> {
-  humanChoice= 'scissor'
-  compChoice=getComputerChoice()
-  playRound()
-  result()
+  if (!gameOver) {
+    humanChoice= 'scissor'
+    compChoice=getComputerChoice()
+    playRound()
+    result()
+    replayFunc()
+    scores.textContent=`${humanScore} : ${robotScore}`
+  }
 })
