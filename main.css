@@ -18,7 +18,7 @@ img:active {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    height: 80vh;
+    height: 45vh;
 }
 .rock,.paper,.scissor {
     width: 320px;
@@ -35,12 +35,18 @@ img:active {
     text-shadow: 0 2px 4px rgba(255,255,255,0.3);
 }
 
+.sub-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.scores, .competitors{
+    font-size: 28px
+}
 .round-result {
     font-size: 33px;
-    margin-left: 8px;
 }
 .game-result {
     font-size: 44px;
-    margin-left: 8px;
     color: #1a1a1a;
 }

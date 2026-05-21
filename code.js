@@ -11,14 +11,16 @@ let getComputerChoice=() => {
 let rock=document.querySelector('.rock')
 let paper=document.querySelector('.paper')
 let scissor=document.querySelector('.scissor')
+let subContainer=document.querySelector('.sub-container')
 let roundResult=document.createElement('div')
 let gameResult=document.createElement('div')
 const body=document.querySelector('body')
+let scores=document.querySelector('.scores')
 
 roundResult.classList.add('round-result')
 gameResult.classList.add('game-result')
-body.appendChild(roundResult)
-body.appendChild(gameResult)
+subContainer.appendChild(roundResult)
+subContainer.appendChild(gameResult)
 
 let humanScore =0,
     robotScore =0,
@@ -54,6 +56,7 @@ let playRound=()=>{
        humanScore++
     }
     } 
+    scores.textContent=`${humanScore} : ${robotScore}`
 }
 
 rock.addEventListener('click', ()=> {
