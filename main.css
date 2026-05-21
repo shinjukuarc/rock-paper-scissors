@@ -1,3 +1,46 @@
 body {
-    background-color: aqua;
+    background: #81ff8a; 
+    background: -webkit-linear-gradient(to right, #64965e, #81ff8a);  
+    background: linear-gradient(to right, #64965e, #81ff8a); 
+
+
+}
+img {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+img:active {
+    transform: scale(0.95);  /* Shrink when clicked */
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 80vh;
+}
+.rock,.paper,.scissor {
+    width: 320px;
+}
+.rock-holder,.paper-holder,.scissor-holder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.text {
+    font-size: 44px;
+    font-weight: 900;
+    color: #1a1a1a;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.3);
+}
+
+.round-result {
+    font-size: 33px;
+    margin-left: 8px;
+}
+.game-result {
+    font-size: 44px;
+    margin-left: 8px;
+    color: #1a1a1a;
 }

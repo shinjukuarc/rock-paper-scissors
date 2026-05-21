@@ -8,11 +8,17 @@ let getComputerChoice=() => {
     return 'scissor'
   }
 }
+let rock=document.querySelector('.rock')
+let paper=document.querySelector('.paper')
+let scissor=document.querySelector('.scissor')
+let roundResult=document.createElement('div')
+let gameResult=document.createElement('div')
+const body=document.querySelector('body')
 
-let getHumanChoice=() => {
-  let userEntry=prompt('enter ur choice rock, paper or scissor')
-  return userEntry.toLowerCase()
-}
+roundResult.classList.add('round-result')
+gameResult.classList.add('game-result')
+body.appendChild(roundResult)
+body.appendChild(gameResult)
 
 let humanScore =0,
     robotScore =0,
@@ -20,27 +26,51 @@ let humanScore =0,
     humanChoice,
     compChoice;
 
-for (;humanScore<5 && robotScore<5;) {  
-    humanChoice=getHumanChoice()
-    compChoice=getComputerChoice()
+let result=()=> {
+  if (humanScore===5) {
+   gameResult.textContent=`Game Over → u won after playing with the computer for ${roundNum} rounds, congrats`
+  } else if (robotScore===5) {
+   gameResult.textContent=`Game Over → u lost after playing with the computer for ${roundNum} rounds`
+  } else {
+    gameResult.textContent=''
+  }
+  if (humanScore===5 || robotScore===5) {
+    humanScore=0
+    robotScore =0
+    roundNum =0
+  }
+}
+
+let playRound=()=>{
     if (humanChoice==='rock' || humanChoice==='paper' || humanChoice==='scissor') {
         roundNum++
     if (humanChoice===compChoice) {
-       alert(`round ${roundNum}: draw`)
+       roundResult.textContent=`round ${roundNum}: draw`
     } else if ((humanChoice==='rock' && compChoice==='paper') || (humanChoice==='scissor' && compChoice==='rock') || (humanChoice==='paper' && compChoice==='scissor')) {
-       alert(`round ${roundNum}: loss`)
+       roundResult.textContent=`round ${roundNum}: loss`
        robotScore++
     } else {
-       alert(`round ${roundNum}: win`)
+       roundResult.textContent=`round ${roundNum}: win`
        humanScore++
     }
-    } else {
-      alert('wrong input')
-    }
+    } 
 }
 
-if (humanScore===5) {
-   alert(`u won after playing with the computer for ${roundNum} rounds, congrats`)
-} else {
-   alert(`u lost after playing with the computer for ${roundNum} rounds, congrats`)
-}
+rock.addEventListener('click', ()=> {
+  humanChoice= 'rock'
+  compChoice=getComputerChoice()
+  playRound()
+  result()
+})
+paper.addEventListener('click', ()=> {
+  humanChoice= 'paper'
+  compChoice=getComputerChoice()
+  playRound()
+  result()
+})
+scissor.addEventListener('click', ()=> {
+  humanChoice= 'scissor'
+  compChoice=getComputerChoice()
+  playRound()
+  result()
+})
